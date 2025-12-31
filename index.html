@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROOT@VINAY:~</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #00ff9d;
+            --bg-dark: #050801;
+            --terminal-bg: rgba(10, 15, 10, .92);
+            --glass: rgba(255, 255, 255, .04);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-dark);
+            color: #fff;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* MATRIX BACKGROUND */
+        #matrix {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            opacity: .15;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 16px 36px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, .75);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--primary);
+            z-index: 100;
+        }
+
+        .logo {
+            color: var(--primary);
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 20px 60px; /* Adjusted padding for better spacing */
+        }
+
+        /* FIXED PROFILE CIRCLE */
+        .profile-container {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            object-fit: cover; /* Ensures image isn't stretched */
+            padding: 5px;
+            box-shadow: 0 0 35px var(--primary);
+            transition: .5s;
+            background: var(--bg-dark);
+        }
+
+        /* Text inside profile circle fix */
+        .profile-label {
+            position: absolute;
+            top: 20%;
+            font-size: 0.8rem;
+            letter-spacing: 5px;
+            color: white;
+            z-index: 1;
+            pointer-events: none;
+            text-transform: uppercase;
+        }
+
+        /* GLITCH TEXT POSITIONING */
+        .glitch-wrapper {
+            margin: 10px 0;
+            min-height: 80px; /* Prevents layout jump when text changes */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .glitch {
+            font-size: 3rem;
+            font-weight: bold;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            position: relative;
+            text-shadow:
+                0.04em 0 0 #00fffc,
+                -0.04em -0.03em 0 #fc00ff,
+                0.03em 0.04em 0 #fffc00;
+            animation: glitch 800ms infinite alternate;
+        }
+
+        @keyframes glitch {
+            0% { text-shadow: 0.04em 0 0 #00fffc, -0.04em -0.03em 0 #fc00ff, 0.03em 0.04em 0 #fffc00; }
+            100% { text-shadow: -0.04em -0.03em 0 #00fffc, 0.03em 0.04em 0 #fc00ff, -0.04em -0.04em 0 #fffc00; }
+        }
+
+        /* SUBTITLE */
+        .subtitle {
+            color: var(--primary);
+            letter-spacing: 6px;
+            margin: 15px 0 25px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* SOCIAL BAR */
+        .social-bar {
+            margin-bottom: 40px;
+            display: flex;
+            gap: 24px;
+        }
+
+        .social-bar a {
+            font-size: 2.2rem;
+            color: #fff;
+            transition: .3s;
+        }
+
+        .social-bar a:hover {
+            color: var(--primary);
+            transform: translateY(-5px);
+            text-shadow: 0 0 15px var(--primary);
+        }
+
+        /* TERMINAL */
+        .terminal-container {
+            width: 95%;
+            max-width: 750px;
+            background: var(--terminal-bg);
+            border: 1px solid var(--primary);
+            border-radius: 12px;
+            box-shadow: 0 0 50px rgba(0, 255, 157, .15);
+            overflow: hidden;
+        }
+
+        .terminal-header {
+            background: #141414;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .red { background: #ff5f56; }
+        .yellow { background: #ffbd2e; }
+        .green { background: #27c93f; }
+
+        .terminal-body {
+            padding: 20px;
+            height: 250px;
+            overflow-y: auto;
+            font-size: .95rem;
+            line-height: 1.6;
+            text-align: left; /* Keep text left aligned in terminal */
+        }
+
+        .input-line {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .prompt { color: var(--primary); font-weight: bold; }
+
+        #cmd-input {
+            flex: 1;
+            background: none;
+            border: none;
+            outline: none;
+            color: #fff;
+            font-family: inherit;
+            font-size: .95rem;
+        }
+
+        /* SKILLS GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            padding: 40px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .skill-card {
+            background: var(--glass);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, .1);
+            transition: .3s;
+            text-align: center;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .skill-card i {
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        @media(max-width: 768px) {
+            .glitch { font-size: 2.2rem; }
+            .profile-container { width: 150px; height: 150px; }
+            .terminal-body { height: 200px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="matrix"></canvas>
+
+    <nav>
+        <div class="logo">DEV_OS</div>
+        <div style="font-size:.85rem"><i class="fas fa-circle" style="color:var(--primary)"></i> ONLINE</div>
+    </nav>
+
+    <section class="hero">
+        <div class="profile-container">
+
+            <img src="1000060432.jpg" class="profile-img" alt="Vinay">
+        </div>
+
+        <div class="glitch-wrapper">
+            <h1 class="glitch" id="title-text">I AM VINAY</h1>
+        </div>
+
+        <p class="subtitle">JAVA • PYTHON • JS • CYBER</p>
+
+        <div class="social-bar">
+            <a href="https://github.com/VinaytheFire" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="t.me/VinaytheFire" target="_blank"><i class="fab fa-telegram"></i></a>
+            <a href="https://www.instagram.com/vinay_78393?igsh=ODNlN2tramt2dnBu" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://youtube.com/@headrobg?si=qUOcX_QXzg3iCnKP" target="_blank"><i class="fab fa-youtube"></i></a>
+        </div>
+
+        <div class="terminal-container">
+            <div class="terminal-header">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+                <span style="margin-left:10px; opacity:.6; font-size: 0.8rem;">guest@vinay:~</span>
+            </div>
+
+            <div class="terminal-body" id="terminal-output">
+                <div>Welcome to Vinay's Secure Terminal.</div>
+                <div>Type <span style="color:var(--primary)">help</span> to begin.</div>
+            </div>
+
+            <div class="input-line">
+                <span class="prompt">$</span>
+                <input id="cmd-input" autocomplete="off" autofocus>
+            </div>
+        </div>
+    </section>
+
+    <h2 style="text-align:center; letter-spacing:4px;">TECH STACK</h2>
+
+    <div class="grid">
+        <div class="skill-card"><i class="fab fa-python"></i><h3>Python</h3><p>AI & Automation</p></div>
+        <div class="skill-card"><i class="fab fa-java"></i><h3>Java</h3><p>Apps & Backend</p></div>
+        <div class="skill-card"><i class="fas fa-shield-alt"></i><h3>Cyber</h3><p>Ethical Hacking</p></div>
+        <div class="skill-card"><i class="fab fa-js"></i><h3>JavaScript</h3><p>Web Systems</p></div>
+    </div>
+
+    <script>
+        /* MATRIX ENGINE */
+        const canvas = document.getElementById("matrix");
+        const ctx = canvas.getContext("2d");
+
+        function resize() {
+            canvas.width = innerWidth;
+            canvas.height = innerHeight;
+        }
+        resize();
+        addEventListener("resize", resize);
+
+        const chars = "01010101ABCDEF#@$";
+        const fontSize = 16;
+        let columns = Math.floor(canvas.width / fontSize);
+        let drops = new Array(columns).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = "rgba(5, 8, 1, .08)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#00ff9d";
+            ctx.font = fontSize + "px monospace";
+
+            drops.forEach((y, i) => {
+                const text = chars[Math.floor(Math.random() * chars.length)];
+                ctx.fillText(text, i * fontSize, y * fontSize);
+                if (y * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            });
+        }
+        setInterval(drawMatrix, 35);
+
+        /* TITLE SWITCHER */
+        const titles = ["I AM VINAY", "I AM A DEVELOPER", "SYSTEM: ACTIVE"];
+        let tIndex = 0;
+        const titleEl = document.getElementById("title-text");
+
+        setInterval(() => {
+            tIndex = (tIndex + 1) % titles.length;
+            titleEl.textContent = titles[tIndex];
+        }, 3000);
+
+        /* TERMINAL LOGIC */
+        const input = document.getElementById("cmd-input");
+        const out = document.getElementById("terminal-output");
+
+        const cmds = {
+            help: "Available: about, skills, contact, clear, system",
+            about: "Vinay | Class 9 Student | Aspiring Cyber Security Expert",
+            skills: "Java (Backend), Python (AI), JS (Full Stack), Security Tools",
+            contact: "GitHub: @vinaydev | IG: @vinay_cyber",
+            system: "OS: Vinay_Dev_v2.0. Status: Secure."
+        };
+
+        input.addEventListener("keydown", e => {
+            if (e.key === "Enter") {
+                const val = input.value.trim().toLowerCase();
+                if (!val) return;
+
+                out.innerHTML += `<div><span class="prompt">$ ${val}</span></div>`;
+
+                if (val === "clear") {
+                    out.innerHTML = "<div>Terminal Cleared. Type 'help' for commands.</div>";
+                } else {
+                    out.innerHTML += `<div style="margin-bottom:10px">${cmds[val] || "Command not found. Error: 404"}</div>`;
+                }
+
+                input.value = "";
+                out.scrollTop = out.scrollHeight;
+            }
+        });
+    </script>
+
+</body>
+</html>
